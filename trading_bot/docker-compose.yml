@@ -1,0 +1,10 @@
+services:
+  trading-bot:
+    build: .
+    image: trading-bot:local
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    # Override the default CMD with real order args at run time, e.g.:
+    #   docker compose run trading-bot --symbol BTCUSDT --side BUY --type MARKET --quantity 0.01
